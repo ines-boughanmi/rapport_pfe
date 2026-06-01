@@ -1,0 +1,211 @@
+%
+\documentclass[11pt,titlepage,a4paper]{book}
+
+\usepackage{calc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{graphicx,overpic}
+\usepackage{color}
+\usepackage{rotate} % so I can rotate tables
+\usepackage{epic} % graphical packages
+\usepackage{epsfig}
+\usepackage{multirow}
+\usepackage{mychapter,mymacros}
+\usepackage{makeidx} % Provides commands for producing indexes.
+\usepackage{babel}
+\usepackage{pdfpages}
+\usepackage{lscape}
+\input{PhS_Header}
+\usepackage{latexsym} %usefull To access the LATEX symbol font
+\usepackage{apalike}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{minitoc}
+\dominitoc
+\setcounter{minitocdepth}{2}
+
+\usepackage[babel=true]{csquotes} % csquotes va utiliser la langue définie dans babel
+\usepackage{setspace}
+\usepackage{algorithmicx} % For algorithmicx extension
+\usepackage{hyperref}
+\usepackage{algpseudocode} % For algorithmic blocks
+\usepackage[table]{xcolor}  % For cell colors (\cellcolor command)
+\usepackage{amssymb}
+\usepackage{fancybox}
+\newtheorem{exmp}{Example}[section]
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tcolorbox}  % À mettre dans le préambule
+\usepackage{xcolor}     % À mettre dans le préambule
+\usepackage{verbatim}   % À mettre dans le préambule
+\setstretch{1.15}%Augmenter l'interligne
+\graphicspath{{figures/}}
+\definecolor{grisclair}{gray}{0.2}
+\definecolor{light-gary}{gray}{0.95}
+\definecolor{lgray}{gray}{0.85}
+\definecolor{gris}{gray}{0.45}
+
+\usepackage[backend=biber,style=numeric]{biblatex}% Pour la bibliographie
+\addbibresource{Thesis-report.bib}% Pour la bibliographie
+\usepackage[backend=biber,style=numeric]{biblatex}%Pour la webographie
+\addbibresource{webographie.bib}%Pour la webographie
+
+\oddsidemargin   10.0mm \evensidemargin 10.0mm
+
+\textheight 220.0mm
+
+\textwidth 145.0mm
+
+% Macro pour afficher les figures/logos avec légende
+\newcommand{\listedgraphic}[3][]{%
+  \begin{center}
+    \includegraphics[#1]{#2}\\
+    \small{#3}
+  \end{center}%
+}
+
+\newenvironment{remarque}{\textbf{Remark:}}{}
+
+
+
+
+\newlength{\longueurequation}
+\newlength{\longueurrestante}
+
+\newcommand{\me}[1]{%
+\longueurrestante=\linegoal%
+\settowidth{\longueurequation}{$#1$}%
+\ifthenelse{\longueurequation>\longueurrestante}{\begin{displaymath} #1 \end{displaymath}}{$#1$}%
+}
+\setlength\belowcaptionskip{0.25cm}
+
+\everymath{\displaystyle}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+% ============================================================
+% PAGE DE GARDE MODIFIABLE EN LATEX
+% Modifiez les valeurs ci-dessous, puis compilez normalement
+% ============================================================
+
+\newcommand{\coverStudentOne}{Oumayma Shili}
+\newcommand{\coverStudentTwo}{Rania Yakhlef}
+\newcommand{\coverSubject}{Integration of an Events Management Module into a Global IT Operation (Digitop)}
+\newcommand{\coverHostOrganization}{Forvia}
+\newcommand{\coverCompanySupervisor}{Ms. Wiem Zarrouk}
+\newcommand{\coverAcademicSupervisor}{Ms. Ismahene}
+\newcommand{\coverAcademicYear}{............}
+\newcommand{\coverCode}{........................}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+
+\begin{minipage}{0.18\textwidth}
+\raggedright
+\textbf{Code:} \coverCode
+\end{minipage}
+\hfill
+\begin{minipage}{0.36\textwidth}
+\centering
+\textbf{Academic Year:} \coverAcademicYear
+\end{minipage}
+
+\vspace{0.6cm}
+
+\listedgraphic[width=0.29\textwidth]{ESEN.png}{ESEN logo}
+
+\vspace{0.4cm}
+
+{\large University of Manouba\par}
+\vspace{0.35cm}
+{\Large\bfseries Higher School of Digital Economy\par}
+
+\vfill
+
+{\Large\bfseries Final-Year Project Report\par}
+\vspace{0.25cm}
+{\large Submitted in partial fulfillment of the requirements for the degree of\par}
+\vspace{0.25cm}
+{\Large\bfseries Bachelor in Business Computing\par}
+\vspace{0.25cm}
+{\large\bfseries Specialty:\par}
+\vspace{0.15cm}
+{\large Business Information System \par}
+
+\vspace{1.0cm}
+
+{\large Subject\par}
+\vspace{0.2cm}
+\fbox{%
+  \begin{minipage}[c][2.1cm][c]{0.82\textwidth}
+  \centering
+  {\Large\bfseries \coverSubject}
+  \end{minipage}%
+}
+
+\vspace{0.8cm}
+
+{\large Prepared by:\par}
+\vspace{0.2cm}
+{\large\bfseries \coverStudentOne\par}
+{\large\bfseries \coverStudentTwo\par}
+
+\vspace{0.8cm}
+
+{\large Host Organization\par}
+\vspace{0.2cm}
+{\large\bfseries \coverHostOrganization\par}
+
+\vspace{0.8cm}
+{\large Supervised by\par}
+\vspace{0.3cm}
+
+\begin{tabular}{p{0.30\textwidth}p{0.52\textwidth}}
+\textbf{Company} & \textbf{\coverCompanySupervisor} \\
+\textbf{ESEN} & \textbf{\coverAcademicSupervisor} \\
+\end{tabular}
+
+
+\end{center}
+\end{titlepage}
+
+% ============================================================
+
+\thispagestyle{empty}
+\include{Chapitres/Declaration}
+\thispagestyle{empty}
+\include{Chapitres/dedication}
+\thispagestyle{empty}
+\include{Chapitres/Acknowledgements}
+\thispagestyle{empty}
+\include{Chapitres/Abstract}
+%\dominitoc
+\pagestyle{headings}
+\pagenumbering{roman}
+
+
+\tableofcontents 
+\listoftables 
+\thispagestyle{empty}
+\listoffigures
+\thispagestyle{empty}
+
+
+%=========================
+
+
+\include{Chapitres/Notations}
+\pagenumbering{arabic}
+
+\include{Chapitres/Introduction}
+\include{Chapitres/Chapitre1}
+\include{Chapitres/Chapitre2}
+\include{Chapitres/Chapitre3}
+\include{Chapitres/Chapitre4}
+\include{Chapitres/Chapitre5}
+\include{Chapitres/Conclusion}
+\printbibliography[nottype=online, title=Bibliographie] % Pour la bibliographie
+\printbibliography[type=online, title=Webographie] %Pour la webographie
+
+\end{document}

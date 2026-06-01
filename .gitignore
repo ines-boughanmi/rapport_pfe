@@ -1,0 +1,29 @@
+# LaTeX compiled files
+*.pdf
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.mtc*
+*.maf
+*.idx
+*.ps
+*.dvi
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+compile.log
